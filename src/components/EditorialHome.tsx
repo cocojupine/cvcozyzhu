@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, FileText, Linkedin, Mail, Menu, Smartphone, X } from "lucide-react";
 import FolderIntroPrototype from "@/components/FolderIntroPrototype";
 import ProjectShelf from "./ProjectShelf";
+import AboutStory from "./AboutStory";
 
 type Lang = "EN" | "CN";
 type Props = { content: Record<Lang, any> };
@@ -12,7 +13,7 @@ type Props = { content: Record<Lang, any> };
 const copy = {
   CN: {
     issue: "个人网站",
-    nav: [["经历", "#experience"], ["项目", "#projects"], ["方法", "#approach"]],
+    nav: [["关于我", "#about"], ["经历", "#experience"], ["项目", "#projects"], ["工作之外", "#outside-work"]],
     eyebrow: "AI PRODUCT / 0→1 / EVALUATION",
     name: "祝可思",
     personalNote: { title: "一点日常", nowLabel: "最近在折腾：", now: "黑客松", interestsLabel: "兴趣：", interests: "Jpop、音乐剧、旅游" },
@@ -45,7 +46,7 @@ const copy = {
   },
   EN: {
     issue: "PERSONAL SITE",
-    nav: [["EXPERIENCE", "#experience"], ["WORK", "#projects"], ["METHOD", "#approach"]],
+    nav: [["ABOUT", "#about"], ["EXPERIENCE", "#experience"], ["WORK", "#projects"], ["OUTSIDE WORK", "#outside-work"]],
     eyebrow: "AI PRODUCT / 0→1 / EVALUATION",
     name: "Kesi Zhu",
     personalNote: { title: "A personal note", nowLabel: "Lately: ", now: "Hackathons", interestsLabel: "Interests: ", interests: "J-pop, musicals & travel" },
@@ -97,7 +98,7 @@ function TopBar({ lang, setLang, s }: { lang: Lang; setLang: (value: Lang) => vo
       </div>
     </div>
     {mobileOpen && <motion.nav id="mobile-section-nav" aria-label={lang === "CN" ? "页面章节" : "Page sections"} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="border-t border-[#efe9dd]/10 bg-[#090b0d]/96 px-5 py-3 md:hidden">
-      <div className="mx-auto grid max-w-[1600px] grid-cols-3 gap-2">{s.nav.map(([label, href]: string[]) => <a key={href} href={href} onClick={() => setMobileOpen(false)} className="rounded-lg border border-[#efe9dd]/10 px-3 py-3 text-center story-label text-[#b8b5ae] active:bg-[#efe9dd] active:text-[#090b0d]">{label}</a>)}</div>
+      <div className="mx-auto grid max-w-[1600px] grid-cols-2 gap-2">{s.nav.map(([label, href]: string[]) => <a key={href} href={href} onClick={() => setMobileOpen(false)} className="rounded-lg border border-[#efe9dd]/10 px-3 py-3 text-center story-label text-[#b8b5ae] active:bg-[#efe9dd] active:text-[#090b0d]">{label}</a>)}</div>
     </motion.nav>}
   </header>;
 }
@@ -124,6 +125,8 @@ export default function EditorialHome({ content }: Props) {
 
     <FolderIntroPrototype eyebrow={s.eyebrow} lang={lang} location={t.hero.location} issue={s.issue} scroll={s.scroll} statement={s.statement} name={s.name} personalNote={s.personalNote} facts={s.facts} />
 
+    <AboutStory lang={lang} setLang={setLang} />
+
     <section id="experience" className="bg-black px-5 py-20 text-[#efe9dd] md:px-10 md:py-28 lg:px-[6vw]"><div className="mx-auto max-w-[1500px]">
       <Reveal className="grid gap-7 border-t border-white/20 pt-6 md:grid-cols-[1fr_.65fr] md:items-end"><div><span className="story-label text-[#9ce3be]">{s.experienceLabel}</span><h2 className="story-serif mt-5 max-w-4xl text-5xl tracking-[-.05em] md:text-7xl">{s.experienceTitle}</h2></div><p className="max-w-lg text-sm leading-7 text-[#babbb5] md:justify-self-end md:text-base">{s.experienceNote}</p></Reveal>
       <div className="mt-14 border-b border-white/15">{t.experience.map((exp: any, index: number) => <Reveal key={`${exp.company}-${exp.period}`}><Experience exp={exp} index={index} /></Reveal>)}</div>
@@ -134,12 +137,13 @@ export default function EditorialHome({ content }: Props) {
       <ProjectShelf projects={t.projects} english={lang === "EN"} />
     </div></section>
 
-    <section id="approach" className="bg-[#f2a15f] px-5 py-20 text-[#111416] md:px-10 md:py-28 lg:px-[6vw]"><div className="mx-auto max-w-[1500px]">
-      <Reveal className="border border-[#111416]/25 bg-[#f5ad71] p-6 shadow-[12px_14px_0_rgba(17,20,22,.12)] md:p-10"><div className="grid gap-8 border-b border-[#111416]/20 pb-8 lg:grid-cols-[1.2fr_.8fr] lg:items-end"><div><span className="story-label">{s.approachLabel}</span><h2 className="story-serif mt-5 max-w-4xl text-4xl tracking-[-.045em] md:text-6xl">{s.approachTitle}</h2></div><p className="max-w-lg text-sm leading-7 text-[#4d4540] lg:justify-self-end md:text-base">{s.approachNote}</p></div>
-        <div className="mt-8 grid border-y border-[#111416]/18 md:grid-cols-4">{s.method.map(([no, title, note]: string[]) => <div key={no} className="border-b border-[#111416]/15 p-5 md:min-h-44 md:border-b-0 md:border-r md:last:border-r-0"><span className="story-serif text-3xl italic text-[#805226]">{no}</span><h3 className="mt-7 text-base font-black">{title}</h3><p className="mt-2 text-xs leading-6 text-[#5e5148]">{note}</p></div>)}</div>
-        <div className="mt-8 grid gap-5 md:grid-cols-[160px_1fr] md:items-start"><span className="story-label pt-2">{s.toolkit}</span><div className="flex flex-wrap gap-2">{t.skills.flatMap((skill: any) => skill.tags.slice(0, 2)).map((tag: string, index: number) => <span key={`${tag}-${index}`} className="rounded-full border border-[#111416]/20 bg-[#f7bb87] px-3 py-2 font-mono text-[10px] font-semibold">{tag}</span>)}</div></div>
-      </Reveal>
-    </div></section>
+    <section id="outside-work" className="scroll-mt-16 bg-[#e4dece] px-5 py-16 text-[#252e26] md:px-10 md:py-24 lg:px-[6vw]">
+      <div className="mx-auto grid max-w-[1500px] gap-8 border-t border-[#252e26]/25 pt-8 md:grid-cols-[1.2fr_1fr]">
+        <h2 className="story-serif text-4xl tracking-tight md:text-6xl">{lang === "CN" ? "工作之外" : "Outside work"}</h2>
+        <dl className="grid content-center gap-3 text-lg"><div><dt className="inline">{s.personalNote.nowLabel}</dt><dd className="inline">{s.personalNote.now}</dd></div>
+          <div><dt className="inline">{s.personalNote.interestsLabel}</dt><dd className="inline">{s.personalNote.interests}</dd></div></dl>
+      </div>
+    </section>
 
     <section className="story-ending relative bg-[#efe9dd] px-5 py-20 text-[#111416] md:px-10 md:py-28 lg:px-[6vw]"><div className="story-noise pointer-events-none absolute inset-0 opacity-20" /><Reveal className="relative mx-auto max-w-[1300px]"><span className="story-label text-[#167b57]">{s.contactLabel}</span><h2 className={`${lang === "CN" ? "contact-title-cn" : "story-serif max-w-5xl text-[clamp(2.8rem,5.8vw,6.5rem)] leading-[.96] tracking-[-.05em]"} mt-7`}>{s.contactTitle}</h2><div className="mt-10 flex flex-col gap-6 border-t border-[#111416]/18 pt-7 md:flex-row md:items-end md:justify-between"><p className="max-w-xl text-sm leading-7 text-[#555c60] md:text-base">{s.contactNote}</p><div className="flex flex-wrap gap-5"><a href="mailto:1162135252@qq.com" className="flex items-center gap-2 border-b border-[#111416] pb-2 text-sm font-black uppercase tracking-[.1em] hover:text-[#167b57]">{s.email}<Mail className="h-4 w-4" /></a><a href={s.resumeHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 border-b border-[#111416] pb-2 text-sm font-black uppercase tracking-[.1em] hover:text-[#167b57]">{s.resume}<ArrowUpRight className="h-4 w-4" /></a></div></div></Reveal></section>
 
