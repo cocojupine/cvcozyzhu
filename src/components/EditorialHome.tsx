@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, FileText, Linkedin, Mail, Menu, Smartphone, X } from "lucide-react";
 import FolderIntroPrototype from "@/components/FolderIntroPrototype";
+import PhotoBoard from "./PhotoBoard";
 import ProjectShelf from "./ProjectShelf";
 
 type Lang = "EN" | "CN";
@@ -12,7 +13,7 @@ type Props = { content: Record<Lang, any> };
 const copy = {
   CN: {
     issue: "个人网站",
-    nav: [["经历", "#experience"], ["项目", "#projects"], ["方法", "#approach"]],
+    nav: [["经历", "#experience"], ["项目", "#projects"], ["方法", "#approach"], ["工作之外", "#beyond-work"]],
     eyebrow: "AI PRODUCT / 0→1 / EVALUATION",
     name: "祝可思",
     personalNote: { title: "一点日常", nowLabel: "最近在折腾：", now: "黑客松", interestsLabel: "兴趣：", interests: "Jpop、音乐剧、旅游" },
@@ -45,7 +46,7 @@ const copy = {
   },
   EN: {
     issue: "PERSONAL SITE",
-    nav: [["EXPERIENCE", "#experience"], ["WORK", "#projects"], ["METHOD", "#approach"]],
+    nav: [["EXPERIENCE", "#experience"], ["WORK", "#projects"], ["METHOD", "#approach"], ["BEYOND WORK", "#beyond-work"]],
     eyebrow: "AI PRODUCT / 0→1 / EVALUATION",
     name: "Kesi Zhu",
     personalNote: { title: "A personal note", nowLabel: "Lately: ", now: "Hackathons", interestsLabel: "Interests: ", interests: "J-pop, musicals & travel" },
@@ -140,6 +141,8 @@ export default function EditorialHome({ content }: Props) {
         <div className="mt-8 grid gap-5 md:grid-cols-[160px_1fr] md:items-start"><span className="story-label pt-2">{s.toolkit}</span><div className="flex flex-wrap gap-2">{t.skills.flatMap((skill: any) => skill.tags.slice(0, 2)).map((tag: string, index: number) => <span key={`${tag}-${index}`} className="rounded-full border border-[#111416]/20 bg-[#f7bb87] px-3 py-2 font-mono text-[10px] font-semibold">{tag}</span>)}</div></div>
       </Reveal>
     </div></section>
+
+    <PhotoBoard english={lang === "EN"} />
 
     <section className="story-ending relative bg-[#efe9dd] px-5 py-20 text-[#111416] md:px-10 md:py-28 lg:px-[6vw]"><div className="story-noise pointer-events-none absolute inset-0 opacity-20" /><Reveal className="relative mx-auto max-w-[1300px]"><span className="story-label text-[#167b57]">{s.contactLabel}</span><h2 className={`${lang === "CN" ? "contact-title-cn" : "story-serif max-w-5xl text-[clamp(2.8rem,5.8vw,6.5rem)] leading-[.96] tracking-[-.05em]"} mt-7`}>{s.contactTitle}</h2><div className="mt-10 flex flex-col gap-6 border-t border-[#111416]/18 pt-7 md:flex-row md:items-end md:justify-between"><p className="max-w-xl text-sm leading-7 text-[#555c60] md:text-base">{s.contactNote}</p><div className="flex flex-wrap gap-5"><a href="mailto:1162135252@qq.com" className="flex items-center gap-2 border-b border-[#111416] pb-2 text-sm font-black uppercase tracking-[.1em] hover:text-[#167b57]">{s.email}<Mail className="h-4 w-4" /></a><a href={s.resumeHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 border-b border-[#111416] pb-2 text-sm font-black uppercase tracking-[.1em] hover:text-[#167b57]">{s.resume}<ArrowUpRight className="h-4 w-4" /></a></div></div></Reveal></section>
 

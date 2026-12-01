@@ -1,0 +1,83 @@
+.board {
+  background: #d6c3a6;
+  background-image: repeating-linear-gradient(92deg, transparent 0 3px, #63432c08 3px 4px),
+    repeating-linear-gradient(0deg, transparent 0 2px, #fff6df24 2px 3px);
+  color: #352e27;
+  padding: clamp(2rem, 3vw, 3rem) clamp(1.25rem, 6vw, 8rem);
+  scroll-margin-top: 3.5rem;
+}
+.album { max-width: 1500px; margin: auto; }
+.prints {
+  max-width: 100%; margin: clamp(1.8rem, 3vw, 2.6rem) auto 1rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: .7rem .3rem;
+}
+.print {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  padding: clamp(.3rem, .55vw, .5rem);
+  background: #fffcf4;
+  transform: rotate(-3deg);
+  box-shadow: 1px 2px 3px #513d3233, 3px 8px 14px -7px #3a281f70;
+}
+.print:nth-child(4), .print:nth-child(5), .print:nth-child(7), .print:nth-child(9) {
+  width: 92%;
+}
+.print:nth-child(3n+2) { transform: translateY(.55rem) rotate(3deg); background: #f4edd6; }
+.print:nth-child(3n) { transform: rotate(-1deg); }
+.print:nth-child(3n+1)::before {
+  content: ""; position: absolute; width: 24%; height: .75rem; top: -.38rem; left: 37%;
+  background: repeating-linear-gradient(85deg, #e4d2aecc 0 3px, #e8dbbccc 3px 4px);
+  transform: rotate(-5deg);
+}
+.print img { width: 100%; height: auto; display: block; }
+.print figcaption {
+  min-height: 2.1rem; display: flex; align-items: center; flex-wrap: wrap; gap: .1rem .3rem;
+  padding: .35rem .15rem .12rem;
+  font: 500 clamp(.95rem, 1.35vw, 1.2rem)/1.35 "Segoe Print", "Kaiti SC", KaiTi, Georgia, serif;
+}
+.print small { color: #416856; font: 500 .75rem/1.4 monospace; }
+/* Each strip has its own rhythm: broad group photos, narrow portraits. */
+@media (min-width: 901px) {
+  .prints {
+    grid-template-columns: repeat(100, minmax(0, 1fr));
+    gap: .8rem 0;
+  }
+  .prints .print {
+    width: 100%;
+    transform: translateY(var(--lift, 0)) rotate(var(--tilt, -2deg));
+  }
+  .print:nth-child(1) { grid-column: 1 / span 25; --tilt: -4deg; --lift: .4rem; }
+  .print:nth-child(2) { grid-column: 27 / span 17; --tilt: 5deg; --lift: -1.4rem; }
+  .print:nth-child(3) { grid-column: 45 / span 22; --lift: .8rem; }
+  .print:nth-child(4) { grid-column: 69 / span 15; --tilt: 4deg; --lift: -.3rem; }
+  .print:nth-child(5) { grid-column: 86 / span 14; --tilt: -5deg; --lift: 1.4rem; }
+
+  .print:nth-child(6) { grid-column: 4 / span 17; --tilt: 3deg; }
+  .print:nth-child(7) { grid-column: 23 / span 14; --tilt: -5deg; --lift: -.7rem; }
+  .print:nth-child(8) { grid-column: 39 / span 23; --tilt: 2deg; --lift: .6rem; }
+  .print:nth-child(9) { grid-column: 64 / span 14; --tilt: -4deg; }
+  .print:nth-child(10) { grid-column: 80 / span 21; --tilt: 3deg; --lift: 1rem; }
+}
+.print:nth-child(3)::before, .print:nth-child(9)::before {
+  content: "";
+  position: absolute;
+  width: 26%;
+  height: .85rem;
+  left: -5%;
+  top: .2rem;
+  transform: rotate(-32deg);
+  background: repeating-linear-gradient(45deg, #688673ca 0 3px, #bdc5a7db 3px 6px);
+}
+@media (max-width: 900px) {
+  .prints { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .print:last-child { grid-column: 2; }
+}
+@media (max-width: 600px) {
+  .prints { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem .3rem; }
+  .print:last-child { grid-column: auto; }
+}
