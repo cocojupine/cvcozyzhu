@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, FileText, Linkedin, Mail, Menu, Smartphone, X } from "lucide-react";
 import FolderIntroPrototype from "@/components/FolderIntroPrototype";
+import PhotoBoard from "./PhotoBoard";
 import ProjectShelf from "./ProjectShelf";
 import AboutStory from "./AboutStory";
 
@@ -13,7 +14,7 @@ type Props = { content: Record<Lang, any> };
 const copy = {
   CN: {
     issue: "个人网站",
-    nav: [["关于我", "#about"], ["经历", "#experience"], ["项目", "#projects"], ["工作之外", "#outside-work"]],
+    nav: [["关于我", "#about"], ["经历", "#experience"], ["项目", "#projects"], ["工作之外", "#beyond-work"]],
     eyebrow: "AI PRODUCT / 0→1 / EVALUATION",
     name: "祝可思",
     personalNote: { title: "一点日常", nowLabel: "最近在折腾：", now: "黑客松", interestsLabel: "兴趣：", interests: "Jpop、音乐剧、旅游" },
@@ -44,7 +45,7 @@ const copy = {
   },
   EN: {
     issue: "PERSONAL SITE",
-    nav: [["ABOUT", "#about"], ["EXPERIENCE", "#experience"], ["WORK", "#projects"], ["OUTSIDE WORK", "#outside-work"]],
+    nav: [["ABOUT", "#about"], ["EXPERIENCE", "#experience"], ["WORK", "#projects"], ["BEYOND WORK", "#beyond-work"]],
     eyebrow: "AI PRODUCT / 0→1 / EVALUATION",
     name: "Kesi Zhu",
     personalNote: { title: "A personal note", nowLabel: "Lately: ", now: "Hackathons", interestsLabel: "Interests: ", interests: "J-pop, musicals & travel" },
@@ -130,13 +131,7 @@ export default function EditorialHome({ content }: Props) {
 
     <ProjectShelf projects={t.projects} english={lang === "EN"} />
 
-    <section id="outside-work" className="scroll-mt-16 bg-[#e4dece] px-5 py-16 text-[#252e26] md:px-10 md:py-24 lg:px-[6vw]">
-      <div className="mx-auto grid max-w-[1500px] gap-8 border-t border-[#252e26]/25 pt-8 md:grid-cols-[1.2fr_1fr]">
-        <h2 className="story-serif text-4xl tracking-tight md:text-6xl">{lang === "CN" ? "工作之外" : "Outside work"}</h2>
-        <dl className="grid content-center gap-3 text-lg"><div><dt className="inline">{s.personalNote.nowLabel}</dt><dd className="inline">{s.personalNote.now}</dd></div>
-          <div><dt className="inline">{s.personalNote.interestsLabel}</dt><dd className="inline">{s.personalNote.interests}</dd></div></dl>
-      </div>
-    </section>
+    <PhotoBoard english={lang === "EN"} />
 
     <section className="story-ending relative bg-[#efe9dd] px-5 py-20 text-[#111416] md:px-10 md:py-28 lg:px-[6vw]"><div className="story-noise pointer-events-none absolute inset-0 opacity-20" /><Reveal className="relative mx-auto max-w-[1300px]"><span className="story-label text-[#167b57]">{s.contactLabel}</span><h2 className={`${lang === "CN" ? "contact-title-cn" : "story-serif max-w-5xl text-[clamp(2.8rem,5.8vw,6.5rem)] leading-[.96] tracking-[-.05em]"} mt-7`}>{s.contactTitle}</h2><div className="mt-10 flex flex-col gap-6 border-t border-[#111416]/18 pt-7 md:flex-row md:items-end md:justify-between"><p className="max-w-xl text-sm leading-7 text-[#555c60] md:text-base">{s.contactNote}</p><div className="flex flex-wrap gap-5"><a href="mailto:1162135252@qq.com" className="flex items-center gap-2 border-b border-[#111416] pb-2 text-sm font-black uppercase tracking-[.1em] hover:text-[#167b57]">{s.email}<Mail className="h-4 w-4" /></a><a href={s.resumeHref} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 border-b border-[#111416] pb-2 text-sm font-black uppercase tracking-[.1em] hover:text-[#167b57]">{s.resume}<ArrowUpRight className="h-4 w-4" /></a></div></div></Reveal></section>
 
