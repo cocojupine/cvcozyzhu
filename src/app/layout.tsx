@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const siteTitle = "祝可思 Kesi Zhu | AI Product Manager";
+
 export const metadata: Metadata = {
-  title: "Kesi Zhu — Product Manager & AI Engineer",
+  title: siteTitle,
   description:
     "祝可思，浙江大学工业设计工程硕士，AI创业公司联合创始人，AI Engineering产品经理。Portfolio of Kesi Zhu.",
   openGraph: {
-    title: "Kesi Zhu — PM & AI Engineer",
+    title: siteTitle,
     description: "Product portfolio of Kesi Zhu",
     type: "website",
   },
