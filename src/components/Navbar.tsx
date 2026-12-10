@@ -65,7 +65,7 @@ export default function Navbar() {
             </Link>
           ))}
           <a
-            href="/assets/CV_simplyfy_KesiZhu.pdf"
+            href="/Kesi_AI_PM_CN.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="ml-3 px-5 py-2 text-sm font-medium rounded-full bg-white/[0.07] border border-white/10 text-zinc-200 hover:bg-white/10 transition-all duration-200"
@@ -124,7 +124,7 @@ export default function Navbar() {
                 </Link>
               ))}
               <a
-                href="/assets/CV_simplyfy_KesiZhu.pdf"
+                href="/Kesi_AI_PM_CN.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}

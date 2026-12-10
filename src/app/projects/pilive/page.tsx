@@ -62,7 +62,7 @@ export default function PiLiveProject() {
               AI Live Plugin
             </span>
             <span className="px-2 py-1 rounded text-xs font-bold tracking-wider bg-zinc-800 text-zinc-400 border border-white/5 font-mono">
-              2025 - 2026
+              2025.04 - 2025.08
             </span>
           </div>
           
